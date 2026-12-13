@@ -1,0 +1,24 @@
+name: CI PedidosRestaurant
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validar-proyecto:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run checks
+        run: |
+          ls -la
+          test -f "Pedidos realizados" || test -d "Pedidos realizados"
+
+      - name: Status check
+        run: |
+          echo "Checks passed"
